@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>APK 商店</title>
+<link rel="preconnect" href="https://gh-proxy.cn" crossorigin>
+<style>
+:root{
+  --p:#6750A4;--on-p:#fff;--pc:#EADDFF;--on-pc:#21005D;
+  --sc:#E8DEF8;--on-sc:#1D192B;--bg:#FEF7FF;--bg1:#F7F2FA;--bg2:#F3EDF7;--bg3:#ECE6F0;
+  --fg:#1D1B20;--fg2:#49454F;--line:#CAC4D0;--star:#E8A600;
+  --r:32px;--r2:999px;--ease:cubic-bezier(.2,0,0,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --font:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{color-scheme:light}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);min-height:100vh;padding:24px 16px calc(96px + env(safe-area-inset-bottom));line-height:1.5;-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
+body.lock{overflow:hidden}
+.app{max-width:1040px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;min-height:48px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:48px;height:48px;border-radius:20px;background:var(--pc);color:var(--on-pc);display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.brand h1{font-size:clamp(26px,5vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.brand h1 span{color:var(--p)}
+.topactions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.iconbtn{width:48px;height:48px;border-radius:16px;border:none;cursor:pointer;background:var(--bg2);color:var(--fg);display:grid;place-items:center;transition:transform .2s var(--spring),background .2s;-webkit-tap-highlight-color:transparent;flex-shrink:0}
+.iconbtn:hover{background:var(--bg3)}
+.iconbtn:active{transform:scale(.92)}
+.iconbtn svg{width:22px;height:22px}
+.iconbtn[disabled]{opacity:.5;pointer-events:none}
+.iconbtn.loading svg{animation:spin 1s linear infinite}
+.searchbar{display:none;align-items:center;gap:10px;background:var(--bg2);border-radius:var(--r2);padding:10px 14px;border:1.5px solid transparent;transition:border-color .2s,background .2s;flex:1;min-width:0}
+.searchbar:focus-within{border-color:var(--p);background:var(--bg1)}
+.searchbar svg{width:18px;height:18px;color:var(--fg2);flex-shrink:0}
+.searchbar input{flex:1;min-width:0;border:none;background:transparent;font:inherit;font-size:14px;color:var(--fg);outline:none}
+.searchbar input::placeholder{color:var(--fg2);opacity:.7}
+.searchclose{border:none;background:transparent;color:var(--fg2);cursor:pointer;font-size:16px;padding:4px 8px;border-radius:50%;-webkit-tap-highlight-color:transparent;flex-shrink:0}
+.searchclose:hover{background:var(--bg3)}
+.top.searching .brand,.top.searching .topactions{display:none}
+.top.searching .searchbar{display:flex}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 4px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.status{font-size:13px;color:var(--fg2);font-weight:500}
+.status strong{color:var(--fg)}
+.spin{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.count{font-size:12px;color:var(--fg2);background:var(--bg2);padding:4px 12px;border-radius:var(--r2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border:none;border-radius:var(--r2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .2s var(--spring);-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.btn:active{transform:scale(.94)}
+.filled{background:var(--p);color:var(--on-p)}
+.tonal{background:var(--sc);color:var(--on-sc)}
+.sm{padding:7px 16px;font-size:13px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.section{margin-bottom:28px}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px;margin-bottom:12px}
+.shead h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.shead .cnt{font-size:12px;color:var(--fg2);font-weight:600}
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding:2px 4px 10px;margin:0 -4px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.hscroll::-webkit-scrollbar{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card,.fcard,.rcard{background:var(--bg1);cursor:pointer;border:1px solid transparent;transition:transform .35s var(--spring),background .2s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.card{border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px;content-visibility:auto}
+.card:hover{transform:translateY(-4px) scale(1.01);background:var(--bg2);box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--line)}
+.card:active{transform:scale(.98)}
+.fcard{flex:0 0 252px;scroll-snap-align:start;border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.fcard:hover{background:var(--bg2);transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.07);border-color:var(--line)}
+.fcard:active{transform:scale(.98)}
+.fhead{display:flex;align-items:center;gap:10px}
+.ficon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:19px;font-weight:800;flex-shrink:0;overflow:hidden;position:relative}
+.fname{font-size:15px;font-weight:700;line-height:1.25;word-break:break-word}
+.fcat{font-size:11px;color:var(--fg2);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fdesc{font-size:12.5px;color:var(--fg2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.rcard{flex:0 0 172px;scroll-snap-align:start;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.rcard:hover{background:var(--bg2);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.06);border-color:var(--line)}
+.rcard:active{transform:scale(.98)}
+.ricon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:17px;font-weight:800;overflow:hidden;position:relative}
+.rname{font-size:13.5px;font-weight:700;line-height:1.25;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.apphead{display:flex;align-items:center;gap:12px}
+.appicon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:20px;font-weight:800;flex-shrink:0;overflow:hidden;position:relative}
+.appicon img,.ficon img,.ricon img{width:100%;height:100%;object-fit:cover;display:block}
+.appinfo{min-width:0;flex:1}
+.title{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3;word-break:break-word}
+.catsub{font-size:11px;color:var(--fg2);font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desc{font-size:13px;color:var(--fg2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:600;min-height:22px}
+.fcard .meta,.rcard .meta{min-height:0}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--r2);background:var(--bg3);font-size:11px}
+.v{background:var(--pc);color:var(--on-pc)}
+.d{background:var(--sc);color:var(--on-sc)}
+.pre{background:#FFF0C4;color:#6E4F00}
+.fail{background:#F9DEDC;color:#8C1D18;cursor:pointer}
+.load{background:var(--bg3);color:var(--fg2)}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.state{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 24px;text-align:center;gap:14px;color:var(--fg2)}
+.state .ico{font-size:52px;opacity:.7;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.state .txt{font-size:15px;font-weight:500;max-width:400px}
+.state .sub{font-size:13px;opacity:.7}
+.pull{position:fixed;top:0;left:50%;transform:translate(-50%,-120%);background:var(--p);color:var(--on-p);padding:10px 20px;border-radius:0 0 20px 20px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;z-index:85;pointer-events:none;transition:transform .25s var(--spring);box-shadow:0 4px 20px rgba(103,80,164,.4)}
+.pull.on{transform:translate(-50%,0)}
+.pull .arrow{font-size:16px;transition:transform .2s var(--ease)}
+.pull.ready .arrow{transform:rotate(180deg)}
+.pull .ring{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite;display:none}
+.pull.busy .arrow{display:none}.pull.busy .ring{display:inline-block}
+
+/* 底部导航 */
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:78;background:var(--bg2);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.06)}
+.navinner{max-width:1040px;margin:0 auto;display:flex;gap:6px}
+.navtab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border:none;background:transparent;color:var(--fg2);font:inherit;font-size:11px;font-weight:600;cursor:pointer;border-radius:16px;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,transform .2s var(--spring)}
+.navtab:active{transform:scale(.94)}
+.navtab.on{color:var(--p);background:var(--pc)}
+.navtab svg{width:22px;height:22px}
+
+/* 我的页面 */
+.mesec{padding:0 4px;margin-bottom:22px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--fg2);text-transform:uppercase;margin-bottom:8px}
+.note{background:var(--pc);color:var(--on-pc);border-radius:20px;padding:16px;font-size:13px;line-height:1.6}
+.list{display:flex;flex-direction:column;gap:10px}
+.ci{display:flex;align-items:center;gap:12px;background:var(--bg1);border-radius:18px;padding:12px 14px}
+.ci.jump{text-decoration:none;color:inherit;cursor:pointer;transition:background .2s,transform .2s var(--spring);-webkit-tap-highlight-color:transparent}
+.ci.jump:hover{background:var(--bg2)}
+.ci.jump:active{transform:scale(.97)}
+.cicon{width:38px;height:38px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;font-size:18px;background:var(--bg3)}
+.cinfo{flex:1;min-width:0}
+.clbl{font-size:12px;color:var(--fg2);font-weight:600}
+.cval{font-size:14px;font-weight:700;color:var(--fg);word-break:break-all;font-variant-numeric:tabular-nums}
+.carrow{width:32px;height:32px;border-radius:50%;background:var(--bg3);color:var(--fg2);display:grid;place-items:center;font-size:15px;font-weight:700;flex-shrink:0}
+.drow{display:flex;gap:10px;padding:0 4px}
+.drow .btn{flex:1}
+
+/* GitHub 卡片 */
+.ghcard{display:flex;align-items:center;gap:12px;background:var(--bg1);border-radius:18px;padding:14px}
+.ghavatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;background:var(--bg3);display:grid;place-items:center;font-size:20px;overflow:hidden}
+.ghavatar img{width:100%;height:100%;object-fit:cover;display:block}
+.ghinfo{flex:1;min-width:0}
+.ghtitle{font-size:14px;font-weight:700;line-height:1.3;word-break:break-word}
+.ghsub{font-size:12px;color:var(--fg2);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 弹窗 */
+.mscrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s var(--ease);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.mscrim.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;z-index:210;left:50%;top:50%;width:min(560px,calc(100vw - 32px));max-height:min(80vh,720px);background:var(--bg2);border-radius:28px;padding:24px;transform:translate(-50%,-50%) scale(.92);opacity:0;pointer-events:none;transition:transform .32s var(--spring),opacity .22s var(--ease);box-shadow:0 24px 64px rgba(0,0,0,.36);display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.modal.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.mhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mtw{min-width:0;flex:1}
+.mtitle{font-size:22px;font-weight:800;letter-spacing:-.02em;word-break:break-word;line-height:1.2}
+.msub{font-size:12px;color:var(--fg2);font-weight:600;margin-top:4px}
+.mdesc{font-size:14px;color:var(--fg2);line-height:1.6}
+.mrh{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:4px 0 8px;border-bottom:1px solid var(--line);font-size:12px;color:var(--fg2);font-weight:600}
+.mrh .ver{color:var(--fg);font-size:14px;font-weight:800}
+.assets{display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1;min-height:0;padding-right:4px;margin-right:-4px}
+.asset{display:flex;align-items:center;gap:12px;background:var(--bg1);border-radius:16px;padding:12px 14px}
+.aicon{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--bg3);color:var(--fg2)}
+.aicon.apk{background:var(--pc);color:var(--on-pc)}
+.ainfo{flex:1;min-width:0}
+.aname{font-size:13px;font-weight:700;word-break:break-all;line-height:1.3}
+.asize{font-size:11px;color:var(--fg2);font-weight:600;margin-top:2px}
+.empty{text-align:center;padding:24px 12px;color:var(--fg2);font-size:13px}
+.mrow{display:flex;gap:10px;padding-top:4px}
+.mrow .btn{flex:1}
+.x{width:36px;height:36px;border-radius:50%;border:none;background:var(--bg3);color:var(--fg);font-size:18px;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:transform .2s var(--spring)}
+.x:active{transform:scale(.9)}
+
+/* GitHub 登录弹窗 */
+.ghscrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .25s var(--ease);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ghscrim.on{opacity:1;pointer-events:auto}
+.ghmodal{position:fixed;z-index:310;left:50%;top:50%;width:min(460px,calc(100vw - 32px));max-height:min(88vh,680px);background:var(--bg2);border-radius:28px;padding:24px;transform:translate(-50%,-50%) scale(.92);opacity:0;pointer-events:none;transition:transform .32s var(--spring),opacity .22s var(--ease);box-shadow:0 24px 64px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.ghmodal.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.ghsteps{font-size:13px;color:var(--fg2);line-height:1.7}
+.ghsteps ol{padding-left:18px;margin-top:6px}
+.ghsteps li{margin-bottom:2px}
+.ghcreate{width:100%}
+.ghinput{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg1);font:inherit;font-size:13px;color:var(--fg);outline:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:border-color .2s}
+.ghinput:focus{border-color:var(--p)}
+.gherr{font-size:12px;color:#8C1D18;font-weight:600;min-height:16px;padding:0 4px}
+
+@media(max-width:600px){
+  body{padding:16px 12px calc(88px + env(safe-area-inset-bottom))}
+  .grid{grid-template-columns:1fr}
+  .brand h1{font-size:24px}
+  .logo{width:40px;height:40px;font-size:20px}
+  .iconbtn{width:44px;height:44px;border-radius:14px}
+  .fcard{flex:0 0 232px}
+  .rcard{flex:0 0 156px}
+  .modal{left:0;right:0;bottom:0;top:auto;width:100%;max-width:100%;max-height:88vh;border-radius:28px 28px 0 0;transform:translateY(100%);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .modal.on{transform:translateY(0)}
+  .ghmodal{left:0;right:0;bottom:0;top:auto;width:100%;max-width:100%;max-height:88vh;border-radius:28px 28px 0 0;transform:translateY(100%);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .ghmodal.on{transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+<div class="pull" id="pull"><span class="arrow">↓</span><span class="ring"></span><span class="txt">下拉刷新</span></div>
+<div class="app">
+  <header class="top" id="top">
+    <div class="brand"><div class="logo">🛍️</div><h1>APK <span>商店</span></h1></div>
+    <div class="topactions">
+      <button class="iconbtn" id="refreshBtn" aria-label="刷新">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+      </button>
+      <button class="iconbtn" id="searchbtn" aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+    </div>
+    <div class="searchbar" id="searchbar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="搜索应用、分类或作者…" autocomplete="off">
+      <button class="searchclose" id="searchclose" aria-label="关闭搜索">✕</button>
+    </div>
+  </header>
+
+  <div class="bar"><div class="status" id="status">正在准备商店…</div><div class="count" id="count">计算中…</div></div>
+
+  <main>
+    <div id="viewHome">
+      <section class="section" id="secFeatured">
+        <div class="shead"><h2>精选推荐</h2></div>
+        <div class="hscroll" id="featured"></div>
+      </section>
+      <section class="section" id="secRecent">
+        <div class="shead"><h2>最近更新</h2></div>
+        <div class="hscroll" id="recent"></div>
+      </section>
+      <section class="section">
+        <div class="shead"><h2 id="gridTitle">全部应用</h2><span class="cnt" id="gridCount"></span></div>
+        <div class="grid" id="grid"></div>
+      </section>
+    </div>
+
+    <div id="viewGames" style="display:none">
+      <section class="section">
+        <div class="shead"><h2 id="gamesTitle">游戏</h2><span class="cnt" id="gamesCount"></span></div>
+        <div class="grid" id="gameGrid"></div>
+      </section>
+    </div>
+
+    <div id="viewMe" style="display:none">
+      <div class="mesec">
+        <div class="lbl">GitHub 账号</div>
+        <div id="ghBox"></div>
+      </div>
+      <div class="mesec">
+        <div class="lbl">公告</div>
+        <div class="note" id="note"></div>
+      </div>
+      <div class="mesec">
+        <div class="lbl">找到我</div>
+        <div class="list" id="clist"></div>
+      </div>
+      <div class="drow">
+        <button class="btn filled sm" id="drefresh">⟳ 立即刷新</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="navinner">
+    <button class="navtab on" data-tab="home" aria-label="主页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>
+      <span>主页</span>
+    </button>
+    <button class="navtab" data-tab="games" aria-label="游戏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="4"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="18" cy="13" r="1" fill="currentColor" stroke="none"/></svg>
+      <span>游戏</span>
+    </button>
+    <button class="navtab" data-tab="me" aria-label="我的">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <span>我的</span>
+    </button>
+  </div>
+</nav>
+
+<div class="mscrim" id="mscrim"></div>
+<aside class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mhead"><div class="mtw"><h2 class="mtitle" id="mtitle"></h2><div class="msub" id="msub"></div></div><button class="x" id="mx">✕</button></div>
+  <p class="mdesc" id="mdesc"></p>
+  <div class="mrh" id="mrh"></div>
+  <div class="assets" id="assets"></div>
+  <div class="mrow"><a class="btn filled sm" id="mgithub" target="_blank" rel="noopener">在 GitHub 查看</a></div>
+</aside>
+
+<div class="ghscrim" id="ghScrim"></div>
+<aside class="ghmodal" id="ghModal" role="dialog" aria-modal="true">
+  <div class="mhead">
+    <div class="mtw">
+      <h2 class="mtitle">登录 GitHub</h2>
+      <div class="msub">使用 Personal Access Token</div>
+    </div>
+    <button class="x" id="ghClose">✕</button>
+  </div>
+  <div class="ghsteps">
+    纯前端无法安全地完成标准 OAuth，需要您手动创建一个 Token：
+    <ol>
+      <li>点击下方按钮前往 GitHub 创建页</li>
+      <li>保持默认权限（只读用户信息）</li>
+      <li>点击 Generate token 并复制</li>
+      <li>粘贴到下方输入框</li>
+    </ol>
+  </div>
+  <a class="btn tonal sm ghcreate" href="https://github.com/settings/tokens/new?scopes=read:user&description=APK%20Store" target="_blank" rel="noopener">前往 GitHub 创建 Token ↗</a>
+  <input type="password" class="ghinput" id="ghTokenInput" placeholder="ghp_... 或 github_pat_..." autocomplete="off" spellcheck="false">
+  <div class="gherr" id="ghErr"></div>
+  <div class="mrow">
+    <button class="btn filled sm" id="ghConfirm">验证并登录</button>
+    <button class="btn tonal sm" id="ghCancel">取消</button>
+  </div>
+</aside>
+
+<script>
+(()=>{
+'use strict';
+
+const CFG={
+  ck:'apk_store_v1',
+  rel:4000,relConc:2,relRetry:2,
+  pull:70,
+  probe:1800
+};
+
+const APPS=[
+  {repo:'2dust/v2rayNG',name:'v2rayNG',category:'网络',featured:true,desc:'基于 V2Ray 的 Android 代理客户端，支持 VMess、VLESS、Trojan 等多种协议。'},
+  {repo:'MetaCubeX/ClashMetaForAndroid',name:'Clash Meta',category:'网络',featured:true,desc:'基于 Clash Meta 内核的 Android 代理客户端，支持规则分流与多种协议。'},
+  {repo:'hiddify/hiddify-app',name:'Hiddify',category:'网络',desc:'多协议代理客户端，支持 Sing-box 内核与订阅导入。'},
+  {repo:'TeamNewPipe/NewPipe',name:'NewPipe',category:'影音',featured:true,desc:'轻量级开源 YouTube 客户端，支持后台播放与本地播放列表。'},
+  {repo:'libre-tube/LibreTube',name:'LibreTube',category:'影音',desc:'开源的 YouTube 前端，注重隐私与简洁体验。'},
+  {repo:'jellyfin/jellyfin-android',name:'Jellyfin',category:'影音',desc:'自托管媒体服务器 Jellyfin 的 Android 客户端。'},
+  {repo:'termux/termux-app',name:'Termux',category:'工具',featured:true,desc:'Android 终端模拟器与 Linux 环境，支持包管理器。'},
+  {repo:'samolego/Canta',name:'Canta',category:'工具',desc:'无需 Root 卸载系统应用与预装软件，支持多用户。'},
+  {repo:'d4rken-org/sdmaid-se',name:'SD Maid SE',category:'工具',desc:'强大的 Android 系统清理与存储管理工具。'},
+  {repo:'Kunzisoft/KeePassDX',name:'KeePassDX',category:'安全',featured:true,desc:'开源密码管理器，兼容 KeePass 数据库格式。'},
+  {repo:'NeoApplications/Neo-Store',name:'Neo Store',category:'应用商店',desc:'现代化 F-Droid 客户端，支持多仓库与自动更新。'},
+  {repo:'yairm210/Unciv',name:'Unciv',category:'游戏',desc:'开源的《文明》类回合制策略游戏，支持模组。'},
+];
+
+const CAT_ORDER=['网络','影音','工具','安全','游戏','应用商店','其他'];
+
+const NOTE='欢迎使用 APK 商店！这里收录了常用的开源 Android 应用，版本与安装包信息自动从 GitHub 获取，下载自动走加速镜像。点击应用卡片查看全部发行文件，下拉可手动刷新版本信息。想反馈或交流，直接点击下方「哔哩哔哩」「AcFun」或「QQ 群」跳转即可。';
+const CONTACTS=[
+  {i:'📺',l:'哔哩哔哩',v:'点击前往作者主页',u:'https://b23.tv/ow5P0DI'},
+  {i:'🎬',l:'AcFun',v:'点击前往作者主页',u:'https://m.acfun.cn/upPage/78533677?sid=c4f8fd8542160c12'},
+  {i:'💬',l:'QQ 群',v:'点击加入作者群聊',u:'https://qun.qq.com/universal-share/share?ac=1&authKey=mWxOhVrKcAlyVeU5Bg4w2OIQMA4GRTDFVXdT1A9cIGilW%2FYM1gaZsr0MOfrvETl7&busi_data=eyJncm91cENvZGUiOiIxMTI5NTUxNjgyIiwidG9rZW4iOiJoYXQ4WDBab0VWSXU1ZHl0WkM0d2dPbDJSbC9TSUZ5WFI5SjV2NGpSQU9GNlp0ZUpnSmdxQWhOQjNNN0dpSGdXIiwidWluIjoiMjY2NTU0ODg4NSJ9&data=opfow54m_dSUQoQygulThvWHXRDsijEeWnhMM1lo7XkBmGR64xIoDRltWMdkWH3snEHIOExhxGgW2ZanZSlpLg&svctype=4&tempid=h5_group_info'},
+];
+const REL=[
+  p=>`https://gh-proxy.com/https://api.github.com${p}`,
+  p=>`https://gh-proxy.cn/github/https://api.github.com${p}`,
+  p=>`https://ghfile.geekertao.top/https://api.github.com${p}`,
+  p=>`https://api.github.com${p}`,
+];
+const DL_MIRRORS=[
+  u=>`https://gh-proxy.com/${u}`,
+  u=>`https://gh-proxy.cn/github/${u}`,
+  u=>`https://ghfile.geekertao.top/${u}`,
+  u=>`https://ghfast.top/${u}`,
+  u=>`https://ghproxy.net/${u}`,
+];
+
+const $=id=>document.getElementById(id);
+const grid=$('grid'),status=$('status'),count=$('count');
+const pull=$('pull'),mscrim=$('mscrim'),modal=$('modal');
+
+let projs=[],busy=false,mOpen=false,mCur=null,ghOpen=false;
+const state={tab:'home',q:''};
+
+const esc=s=>s?String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])):'';
+const escSel=s=>window.CSS&&CSS.escape?CSS.escape(String(s)):String(s).replace(/["\\]/g,'\\$&');
+const size=b=>!b||b<=0?'':b>=1048576?(b/1048576).toFixed(1)+' MB':b>=1024?(b/1024|0)+' KB':b+' B';
+const relTime=iso=>{
+  if(!iso)return '未知';
+  const t=new Date(iso).getTime();if(isNaN(t))return '未知';
+  const h=(Date.now()-t)/36e5;
+  if(h<1)return Math.max(0,(Date.now()-t)/6e4|0)<=1?'刚刚':((Date.now()-t)/6e4|0)+' 分钟前';
+  if(h<24)return (h|0)+' 小时前';
+  const d=h/24|0;if(d<7)return d+' 天前';
+  return new Date(iso).toLocaleDateString('zh-CN',{month:'short',day:'numeric'});
+};
+const stTime=ts=>new Date(ts).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+const catIndex=c=>{const i=CAT_ORDER.indexOf(c);return i<0?999:i};
+
+function iconStyle(name){
+  let h=0;
+  for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))%360;
+  return `background:hsl(${h},55%,86%);color:hsl(${h},55%,30%)`;
+}
+function initialOf(name){return ([...name][0]||'?').toUpperCase()}
+function iconTag(p,cls,px){
+  const init=initialOf(p.name).replace(/[^A-Za-z0-9\u4e00-\u9fa5]/g,'?')||'?';
+  const url=`https://github.com/${encodeURIComponent(p.owner)}.png?size=${px||128}`;
+  return `<div class="${cls}" style="${iconStyle(p.name)}"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async" data-fb="${esc(init)}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb||'?'))"></div>`;
+}
+
+/* ============ GitHub 登录（PAT 方式） ============ */
+const GH={
+  tk:'apk_store_gh_token',
+  uk:'apk_store_gh_user',
+  token(){try{return localStorage.getItem(this.tk)||''}catch(e){return ''}},
+  user(){try{return JSON.parse(localStorage.getItem(this.uk)||'null')}catch(e){return null}},
+  set(token,user){try{localStorage.setItem(this.tk,token);localStorage.setItem(this.uk,JSON.stringify(user))}catch(e){}},
+  clear(){try{localStorage.removeItem(this.tk);localStorage.removeItem(this.uk)}catch(e){}},
+  async verify(token){
+    const r=await fetch('https://api.github.com/user',{
+      headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'}
+    });
+    if(r.status===401)throw new Error('Token 无效或已过期');
+    if(r.status===403)throw new Error('请求过于频繁或被拒绝（HTTP 403）');
+    if(!r.ok)throw new Error('验证失败（HTTP '+r.status+'）');
+    return await r.json();
+  }
+};
+
+function updateBodyLock(){
+  const locked = mOpen || ghOpen;
+  document.body.classList.toggle('lock', locked);
+}
+
+function renderGhCard(){
+  const box=$('ghBox');
+  if(!box)return;
+  const user=GH.user();
+  if(user){
+    const av=user.avatar_url?`<img src="${esc(user.avatar_url)}" alt="" referrerpolicy="no-referrer">`:'🐙';
+    const extra=[];
+    if(user.public_repos!=null)extra.push(user.public_repos+' 仓库');
+    if(user.followers!=null)extra.push(user.followers+' 关注者');
+    const sub='@'+user.login+(extra.length?' · '+extra.join(' · '):'');
+    box.innerHTML=`
+      <div class="ghcard">
+        <div class="ghavatar">${av}</div>
+        <div class="ghinfo">
+          <div class="ghtitle">${esc(user.name||user.login)}</div>
+          <div class="ghsub">${esc(sub)}</div>
+        </div>
+        <button class="btn tonal sm" id="ghLogout">退出</button>
+      </div>
+    `;
+    $('ghLogout').addEventListener('click',()=>{
+      GH.clear();
+      renderGhCard();
+    });
+  }else{
+    box.innerHTML=`
+      <div class="ghcard">
+        <div class="ghavatar">🐙</div>
+        <div class="ghinfo">
+          <div class="ghtitle">未登录 GitHub</div>
+          <div class="ghsub">登录后可同步收藏等偏好</div>
+        </div>
+        <button class="btn filled sm" id="ghLogin">登录</button>
+      </div>
+    `;
+    $('ghLogin').addEventListener('click',openGhModal);
+  }
+}
+
+function openGhModal(){
+  $('ghTokenInput').value='';
+  $('ghErr').textContent='';
+  ghOpen=true;
+  $('ghModal').classList.add('on');
+  $('ghScrim').classList.add('on');
+  updateBodyLock();
+  setTimeout(()=>$('ghTokenInput').focus(),80);
+}
+function closeGhModal(){
+  ghOpen=false;
+  $('ghModal').classList.remove('on');
+  $('ghScrim').classList.remove('on');
+  updateBodyLock();
+}
+
+async function doGhLogin(){
+  const input=$('ghTokenInput');
+  const btn=$('ghConfirm');
+  const err=$('ghErr');
+  const token=input.value.trim();
+  err.textContent='';
+  if(!token){err.textContent='请输入 Token';return}
+  btn.disabled=true;const oldTxt=btn.textContent;btn.textContent='验证中…';
+  try{
+    const user=await GH.verify(token);
+    GH.set(token,user);
+    closeGhModal();
+    renderGhCard();
+  }catch(e){
+    err.textContent=e.message||'验证失败';
+  }finally{
+    btn.disabled=false;btn.textContent=oldTxt||'验证并登录';
+  }
+}
+
+async function refreshGhAuth(){
+  const token=GH.token();
+  if(!token)return;
+  try{
+    const user=await GH.verify(token);
+    GH.set(token,user);
+  }catch(e){
+    GH.clear();
+  }
+  if(state.tab==='me')renderGhCard();
+}
+
+const getCache=()=>{try{const d=JSON.parse(localStorage.getItem(CFG.ck));return d&&Array.isArray(d.projects)&&d.ts?d:null}catch(e){return null}};
+let saveTimer=null;
+function setCache(){
+  try{
+    localStorage.setItem(CFG.ck,JSON.stringify({
+      ts:Date.now(),
+      projects:projs.map(p=>({repo:p.repo,release:p.release,empty:!!p.empty,fail:!!p.fail}))
+    }));
+  }catch(e){}
+}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(setCache,500)}
+
+function sortProjs(){projs.sort((a,b)=>catIndex(a.category)-catIndex(b.category))}
+
+function initProjs(){
+  const cached=getCache();
+  const map=new Map((cached?.projects||[]).map(x=>[x.repo,x]));
+  projs=APPS.map(a=>{
+    const [owner,repoName]=a.repo.split('/');
+    const c=map.get(a.repo);
+    return {
+      repo:a.repo,fullName:a.repo,owner,
+      name:a.name||repoName,
+      category:a.category||'其他',
+      desc:a.desc||'暂无描述',
+      url:`https://github.com/${a.repo}`,
+      featured:!!a.featured,
+      release:c?.release||null,
+      empty:!!c?.empty,
+      fail:!!c?.fail,
+    };
+  });
+  sortProjs();
+  return cached;
+}
+
+async function fetchSerial(list,path,timeout){
+  const errs=[];
+  for(const fn of list){
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),timeout);
+    try{
+      const r=await fetch(fn(path),{signal:c.signal,headers:{'Accept':'application/vnd.github+json'}});
+      clearTimeout(t);
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      return r;
+    }catch(e){clearTimeout(t);errs.push(e.message)}
+  }
+  throw new Error(errs.join('；'));
+}
+
+async function loadRelease(p,force){
+  if(p._loading)return p._loading;
+  if(!force&&(p.release||p.empty||p.fail))return;
+  p._loading=(async()=>{
+    for(let i=0;i<=CFG.relRetry;i++){
+      try{
+        const r=await fetchSerial(REL,`/repos/${p.fullName}/releases?per_page=1`,CFG.rel);
+        const list=await r.json();
+        if(!Array.isArray(list)||!list.length){
+          p.release=null;p.empty=true;p.fail=false;
+          updateCard(p);scheduleSave();scheduleSections();return;
+        }
+        const rel=list[0];
+        p.release={
+          tag:rel.tag_name||'',pre:!!rel.prerelease,
+          at:rel.published_at||rel.created_at||'',
+          assets:(rel.assets||[]).map(a=>({
+            name:a.name,size:a.size||0,
+            url:a.browser_download_url||'',
+            apk:a.name.toLowerCase().endsWith('.apk')
+          }))
+        };
+        p.fail=false;p.empty=false;
+        updateCard(p);scheduleSave();scheduleSections();return;
+      }catch(e){
+        console.warn(`Release ${p.fullName} (${i+1}/${CFG.relRetry+1}):`,e.message);
+        if(i<CFG.relRetry)await new Promise(r=>setTimeout(r,600*(i+1)));
+        else{
+          if(!p.release)p.fail=true;
+          updateCard(p);scheduleSave();scheduleSections();
+        }
+      }
+    }
+  })();
+  try{await p._loading}finally{p._loading=null}
+}
+
+async function loadAll(force){
+  const need=projs.filter(p=>force||(!p.release&&!p.empty&&!p.fail));
+  if(!need.length)return;
+  let i=0;
+  while(i<need.length){
+    const batch=need.slice(i,i+CFG.relConc);i+=CFG.relConc;
+    await Promise.all(batch.map(p=>loadRelease(p,force).catch(()=>{})));
+  }
+  setCache();
+}
+
+function setBusy(b){
+  const rb=$('refreshBtn'),dr=$('drefresh');
+  if(rb){rb.disabled=b;rb.classList.toggle('loading',b)}
+  if(dr)dr.disabled=b;
+}
+
+async function load(force){
+  if(busy)return;
+  busy=true;setBusy(true);
+  const prev=status.innerHTML;
+  status.innerHTML='<span class="spin">⟳</span> 正在更新版本信息…';
+  try{
+    await loadAll(force);
+    status.innerHTML=`最后更新：<strong>${stTime(Date.now())}</strong>`;
+  }catch(e){
+    console.warn(e);
+    status.innerHTML=prev;
+  }finally{
+    busy=false;setBusy(false);
+  }
+}
+
+/* 午夜自动刷新（静默） */
+function scheduleMidnight(){
+  const now=new Date();
+  const mid=new Date(now);mid.setHours(24,0,0,0);
+  const ms=mid-now;
+  setTimeout(()=>{
+    if(busy)setTimeout(()=>{load(true);scheduleMidnight()},60000);
+    else{load(true);scheduleMidnight()}
+  },ms);
+}
+
+const accelCache=new Map();
+const accelResolved=new Map();
+
+function accelURL(raw){
+  if(accelCache.has(raw))return accelCache.get(raw);
+  const p=(async()=>{
+    const cands=DL_MIRRORS.map(fn=>fn(raw));
+    const results=await Promise.all(cands.map(u=>new Promise(res=>{
+      let settled=false;
+      const c=new AbortController();
+      const t=setTimeout(()=>{if(!settled){settled=true;res(null)}c.abort()},CFG.probe);
+      const t0=performance.now();
+      fetch(u,{mode:'no-cors',cache:'no-store',headers:{Range:'bytes=0-0'},signal:c.signal})
+        .then(()=>{if(!settled){settled=true;clearTimeout(t);c.abort();res({u,ms:performance.now()-t0})}})
+        .catch(()=>{if(!settled){settled=true;clearTimeout(t);res(null)}});
+    })));
+    const ok=results.filter(Boolean).sort((a,b)=>a.ms-b.ms);
+    return ok.length?ok[0].u:cands[0];
+  })();
+  accelCache.set(raw,p);
+  return p;
+}
+
+function setupAccel(a){
+  const raw=a.dataset.rawurl;
+  if(!raw)return;
+  if(accelResolved.has(raw)){a.href=accelResolved.get(raw);return}
+  a.href=DL_MIRRORS[0](raw);
+  accelURL(raw).then(best=>{accelResolved.set(raw,best);a.href=best});
+}
+
+function meta(p){
+  let h='';
+  if(p.release){
+    const v=(p.release.tag||'').replace(/^v/i,'')||'最新';
+    h+=`<span class="tag v">v${esc(v)}</span>`;
+    if(p.release.pre)h+='<span class="tag pre">测试版</span>';
+    if(p.release.at)h+=`<span class="tag d">${relTime(p.release.at)}</span>`;
+    const apk=p.release.assets.filter(a=>a.apk);
+    const tot=apk.reduce((s,a)=>s+(a.size||0),0);
+    if(tot)h+=`<span class="tag">APK ${size(tot)}</span>`;
+  }else if(p.fail)h+='<span class="tag fail" data-a="retry">版本加载失败 · 点此重试</span>';
+  else if(p.empty)h+='<span class="tag load">暂无发行版</span>';
+  else h+='<span class="tag load">版本信息加载中…</span>';
+  return h;
+}
+
+function actions(p){
+  let h='';
+  const apk=p.release?p.release.assets.filter(a=>a.apk&&a.url):[];
+  if(apk.length){
+    const a=apk.find(x=>/universal/i.test(x.name))||apk.find(x=>/arm64/i.test(x.name))||apk[0];
+    h+=`<a class="btn filled sm dl-link" href="${esc(a.url)}" data-rawurl="${esc(a.url)}" target="_blank" rel="noopener">⬇ 下载</a>`;
+    h+=`<button class="btn tonal sm" data-a="detail">详情</button>`;
+  }else{
+    h+=`<button class="btn filled sm" data-a="detail">详情</button>`;
+  }
+  return h;
+}
+
+function bind(card,p){
+  card.querySelectorAll('.btn,a').forEach(b=>b.addEventListener('click',e=>e.stopPropagation()));
+  card.querySelectorAll('.dl-link').forEach(setupAccel);
+  const d=card.querySelector('[data-a="detail"]');
+  if(d)d.addEventListener('click',()=>openModal(p));
+  const r=card.querySelector('[data-a="retry"]');
+  if(r)r.addEventListener('click',e=>{
+    e.stopPropagation();
+    p.fail=false;p.empty=false;p.release=null;p._loading=null;
+    updateCard(p);loadRelease(p,true);
+  });
+}
+
+function updateCard(p){
+  const cards=document.querySelectorAll(`[data-fn="${escSel(p.fullName)}"]`);
+  cards.forEach(c=>{
+    const m=c.querySelector('.meta');
+    if(m)m.innerHTML=meta(p);
+    const a=c.querySelector('.actions');
+    if(a){a.innerHTML=actions(p);bind(c,p)}
+  });
+  if(mOpen&&mCur&&mCur.fullName===p.fullName)modalRelease(p);
+}
+
+function matches(p,q){
+  if(!q)return true;
+  const hay=(p.name+' '+p.category+' '+p.owner+' '+p.desc).toLowerCase();
+  return hay.includes(q);
+}
+
+function makeCard(p,cls,inner){
+  const c=document.createElement('article');
+  c.className=cls;
+  c.dataset.fn=p.fullName;
+  c.setAttribute('role','button');c.setAttribute('tabindex','0');
+  c.addEventListener('click',()=>openModal(p));
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(p)}});
+  c.innerHTML=inner;
+  bind(c,p);
+  return c;
+}
+
+function renderFeatured(){
+  const list=projs.filter(p=>p.featured);
+  const el=$('featured');
+  el.innerHTML='';
+  if(!list.length){$('secFeatured').style.display='none';return}
+  $('secFeatured').style.display='';
+  list.forEach(p=>{
+    const c=makeCard(p,'fcard',`
+      <div class="fhead">
+        ${iconTag(p,'ficon',96)}
+        <div style="min-width:0;flex:1">
+          <div class="fname">${esc(p.name)}</div>
+          <div class="fcat">${esc(p.category)} · ${esc(p.owner)}</div>
+        </div>
+      </div>
+      <div class="fdesc">${esc(p.desc)}</div>
+      <div class="meta">${meta(p)}</div>
+    `);
+    el.appendChild(c);
+  });
+}
+
+function renderRecent(){
+  const list=[...projs]
+    .filter(p=>p.release&&p.release.at)
+    .sort((a,b)=>new Date(b.release.at)-new Date(a.release.at))
+    .slice(0,10);
+  const el=$('recent');
+  el.innerHTML='';
+  if(!list.length){$('secRecent').style.display='none';return}
+  $('secRecent').style.display='';
+  list.forEach(p=>{
+    const c=makeCard(p,'rcard',`
+      ${iconTag(p,'ricon',96)}
+      <div class="rname">${esc(p.name)}</div>
+      <div class="meta">${meta(p)}</div>
+    `);
+    el.appendChild(c);
+  });
+}
+
+let sectionTimer=null;
+function scheduleSections(){
+  clearTimeout(sectionTimer);
+  sectionTimer=setTimeout(()=>{
+    if(state.tab!=='home'||state.q)return;
+    const f=$('featured'),r=$('recent');
+    const fl=f.scrollLeft,rl=r.scrollLeft;
+    renderFeatured();renderRecent();
+    f.scrollLeft=fl;r.scrollLeft=rl;
+  },250);
+}
+
+function emptyInto(container,t,s){
+  container.innerHTML=`<div class="state"><div class="ico">🔍</div><div class="txt">${esc(t)}</div><div class="sub">${esc(s)}</div></div>`;
+}
+
+function renderHome(){
+  const q=state.q;
+  if(q){
+    $('secFeatured').style.display='none';
+    $('secRecent').style.display='none';
+    $('gridTitle').textContent='搜索结果';
+  }else{
+    renderFeatured();
+    renderRecent();
+    $('gridTitle').textContent='全部应用';
+  }
+  const list=q?projs.filter(p=>matches(p,q)):projs;
+  $('gridCount').textContent=`${list.length} 个`;
+  grid.innerHTML='';
+  if(!list.length){emptyInto(grid,'没有找到应用','换个关键词试试。');return}
+  list.forEach(p=>{
+    const c=makeCard(p,'card',`
+      <div class="apphead">
+        ${iconTag(p,'appicon',128)}
+        <div class="appinfo">
+          <h2 class="title">${esc(p.name)}</h2>
+          <div class="catsub">${esc(p.category)} · ${esc(p.owner)}</div>
+        </div>
+      </div>
+      <p class="desc">${esc(p.desc)}</p>
+      <div class="meta">${meta(p)}</div>
+      <div class="actions">${actions(p)}</div>
+    `);
+    grid.appendChild(c);
+  });
+}
+
+function renderGames(){
+  const q=state.q;
+  const list=projs.filter(p=>p.category==='游戏'&&matches(p,q));
+  $('gamesTitle').textContent=q?'游戏 · 搜索结果':'游戏';
+  $('gamesCount').textContent=`${list.length} 个`;
+  const g=$('gameGrid');
+  g.innerHTML='';
+  if(!list.length){emptyInto(g,q?'没有找到游戏':'暂时没有收录游戏','换个关键词试试。');return}
+  list.forEach(p=>{
+    const c=makeCard(p,'card',`
+      <div class="apphead">
+        ${iconTag(p,'appicon',128)}
+        <div class="appinfo">
+          <h2 class="title">${esc(p.name)}</h2>
+          <div class="catsub">${esc(p.category)} · ${esc(p.owner)}</div>
+        </div>
+      </div>
+      <p class="desc">${esc(p.desc)}</p>
+      <div class="meta">${meta(p)}</div>
+      <div class="actions">${actions(p)}</div>
+    `);
+    g.appendChild(c);
+  });
+}
+
+function renderMe(){
+  $('note').textContent=NOTE;
+  const cl=$('clist');
+  if(cl.children.length===0){
+    CONTACTS.forEach(c=>{
+      const a=document.createElement('a');
+      a.className='ci jump';
+      a.href=c.u;a.target='_blank';a.rel='noopener';
+      a.innerHTML=`<div class="cicon">${c.i}</div><div class="cinfo"><div class="clbl">${esc(c.l)}</div><div class="cval">${esc(c.v)}</div></div><div class="carrow">→</div>`;
+      cl.appendChild(a);
+    });
+  }
+  renderGhCard();
+}
+
+function render(){
+  if(state.tab==='home')renderHome();
+  else if(state.tab==='games')renderGames();
+  else renderMe();
+}
+
+function setTab(t){
+  if(state.tab===t)return;
+  state.tab=t;
+  document.querySelectorAll('.navtab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  $('viewHome').style.display=t==='home'?'':'none';
+  $('viewGames').style.display=t==='games'?'':'none';
+  $('viewMe').style.display=t==='me'?'':'none';
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openModal(p){
+  mCur=p;
+  $('mtitle').textContent=p.name;
+  $('msub').textContent=`${p.category} · ${p.owner}`;
+  $('mdesc').textContent=p.desc;
+  $('mgithub').href=p.url;
+  modalRelease(p);
+  mOpen=true;
+  modal.classList.add('on');mscrim.classList.add('on');
+  updateBodyLock();
+}
+function closeModal(){
+  mOpen=false;mCur=null;
+  modal.classList.remove('on');mscrim.classList.remove('on');
+  updateBodyLock();
+}
+function modalRelease(p){
+  const mrh=$('mrh'),list=$('assets');
+  if(p.release){
+    const v=(p.release.tag||'').replace(/^v/i,'')||'最新';
+    mrh.innerHTML=`<span class="ver">v${esc(v)}</span>${p.release.pre?'<span class="tag pre">测试版</span>':''}<span>${p.release.at?relTime(p.release.at)+' 发布':''}</span><span style="margin-left:auto">共 ${p.release.assets.length} 个文件</span>`;
+    if(!p.release.assets.length){list.innerHTML='<div class="empty">该发行版没有附带文件</div>';return}
+    const sorted=[...p.release.assets].sort((a,b)=>{
+      if(a.apk!==b.apk)return a.apk?-1:1;
+      return (b.size||0)-(a.size||0);
+    });
+    list.innerHTML=sorted.map(a=>{
+      const ext=(a.name.split('.').pop()||'').toLowerCase();
+      const label=ext.slice(0,3).toUpperCase()||'FILE';
+      const btn=a.url?`<a class="btn filled sm dl-link" href="${esc(a.url)}" data-rawurl="${esc(a.url)}" target="_blank" rel="noopener">下载</a>`:'';
+      return `<div class="asset"><div class="aicon ${a.apk?'apk':''}">${esc(label)}</div><div class="ainfo"><div class="aname">${esc(a.name)}</div><div class="asize">${size(a.size)||'大小未知'}</div></div>${btn}</div>`;
+    }).join('');
+    list.querySelectorAll('.dl-link').forEach(setupAccel);
+  }else if(p.fail){
+    mrh.innerHTML='<span>版本信息加载失败</span>';
+    list.innerHTML='<div class="empty">请在卡片上点击「版本加载失败 · 点此重试」</div>';
+  }else if(p.empty){
+    mrh.innerHTML='<span>暂无发行版</span>';
+    list.innerHTML='<div class="empty">该仓库尚未发布任何 Release</div>';
+  }else{
+    mrh.innerHTML='<span><span class="spin">⟳</span> 正在获取版本信息…</span>';
+    list.innerHTML='<div class="empty">稍等片刻，正在拉取最新发行版文件</div>';
+    loadRelease(p,false).then(()=>{if(mOpen&&mCur===p)modalRelease(p)});
+  }
+}
+
+let sy=0,pulling=false,pd=0,pr=false;
+function pullShow(){
+  pull.classList.add('on');
+  pull.classList.toggle('ready',pr);
+  pull.querySelector('.txt').textContent=pr?'松开刷新':'下拉刷新';
+}
+function pullHide(){pull.classList.remove('on','ready','busy');pull.querySelector('.txt').textContent='下拉刷新'}
+function pullBusy(){pull.classList.add('on','busy');pull.querySelector('.txt').textContent='刷新中…'}
+
+document.addEventListener('touchstart',e=>{
+  if(mOpen||ghOpen||busy||scrollY>0)return;
+  if(e.target.closest('.searchbar,.hscroll,.navbar,.top'))return;
+  sy=e.touches[0].clientY;pulling=true;pd=0;pr=false;
+},{passive:true});
+
+document.addEventListener('touchmove',e=>{
+  if(!pulling)return;
+  const dy=e.touches[0].clientY-sy;
+  if(dy<=0||scrollY>0){pd=0;pulling=false;pullHide();return}
+  pd=Math.min(dy*.55,110);
+  if(pd>4){
+    if(e.cancelable)e.preventDefault();
+    const was=pr;pr=pd>=CFG.pull;
+    if(pr!==was||!pull.classList.contains('on'))pullShow();
+  }
+},{passive:false});
+
+document.addEventListener('touchend',()=>{
+  if(!pulling)return;
+  pulling=false;
+  if(pr&&!busy){
+    pullBusy();
+    setTimeout(()=>load(true).finally(()=>setTimeout(pullHide,300)),120);
+  }else pullHide();
+  pd=0;pr=false;
+});
+
+let my=null;
+document.addEventListener('mousedown',e=>{
+  if(mOpen||ghOpen||busy||scrollY>0||e.target.closest('.modal,.hscroll,.navbar,a,button,.top'))return;
+  my=e.clientY;
+});
+document.addEventListener('mousemove',e=>{
+  if(my===null)return;
+  const dy=e.clientY-my;
+  if(dy>30&&scrollY===0){
+    pr=dy>=CFG.pull;
+    if(!pull.classList.contains('on'))pullShow();
+    pull.classList.toggle('ready',pr);
+    pull.querySelector('.txt').textContent=pr?'松开刷新':'下拉刷新';
+  }
+});
+document.addEventListener('mouseup',e=>{
+  if(my===null)return;
+  const dy=e.clientY-my;my=null;
+  if(dy>=CFG.pull&&!busy){
+    pullBusy();
+    setTimeout(()=>load(true).finally(()=>setTimeout(pullHide,300)),120);
+  }else if(pull.classList.contains('on'))pullHide();
+});
+
+document.querySelectorAll('.navtab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+
+mscrim.addEventListener('click',closeModal);
+$('mx').addEventListener('click',closeModal);
+$('ghScrim').addEventListener('click',closeGhModal);
+$('ghClose').addEventListener('click',closeGhModal);
+$('ghCancel').addEventListener('click',closeGhModal);
+$('ghConfirm').addEventListener('click',doGhLogin);
+$('ghTokenInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();doGhLogin()}
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(ghOpen)closeGhModal();
+    else if(mOpen)closeModal();
+    else if($('top').classList.contains('searching'))closeSearch();
+  }
+});
+
+function openSearch(){
+  $('top').classList.add('searching');
+  setTimeout(()=>$('search').focus(),60);
+}
+function closeSearch(){
+  $('top').classList.remove('searching');
+  $('search').value='';
+  if(state.q){state.q='';render()}
+}
+$('searchbtn').addEventListener('click',openSearch);
+$('searchclose').addEventListener('click',closeSearch);
+
+let searchTimer=null;
+$('search').addEventListener('input',e=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{state.q=e.target.value.trim().toLowerCase();render()},160);
+});
+
+$('refreshBtn').addEventListener('click',()=>{if(busy)return;load(true)});
+$('drefresh').addEventListener('click',()=>{if(busy)return;load(true)});
+
+/* 启动 */
+const cached=initProjs();
+count.textContent=`共 ${projs.length} 个应用`;
+render();
+if(cached)status.innerHTML=`最后更新：<strong>${stTime(cached.ts)}</strong>`;
+else status.innerHTML='<span class="spin">⟳</span> 正在获取版本信息…';
+if(!cached||projs.some(p=>!p.release&&!p.empty&&!p.fail))load(false);
+scheduleMidnight();
+refreshGhAuth();
+})();
+</script>
+</body>
+</html>
