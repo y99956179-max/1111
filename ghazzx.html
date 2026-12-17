@@ -406,7 +406,14 @@ const GH={
   uk:'apk_store_gh_user',
   token(){try{return localStorage.getItem(this.tk)||''}catch(e){return ''}},
   user(){try{return JSON.parse(localStorage.getItem(this.uk)||'null')}catch(e){return null}},
-  set(token,user){try{localStorage.setItem(this.tk,token);localStorage.setItem(this.uk,JSON.stringify(user))}catch(e){}},
+  set(token,user){
+    /* 每次验证成功都打上时间戳，用作头像 URL 的缓存破坏参数 */
+    user.fetchedAt=Date.now();
+    try{
+      localStorage.setItem(this.tk,token);
+      localStorage.setItem(this.uk,JSON.stringify(user));
+    }catch(e){}
+  },
   clear(){try{localStorage.removeItem(this.tk);localStorage.removeItem(this.uk)}catch(e){}},
   async verify(token){
     const r=await fetch('https://api.github.com/user',{
@@ -419,6 +426,14 @@ const GH={
   }
 };
 
+/* 给头像 URL 拼接缓存破坏参数，避免浏览器一直用旧头像 */
+function avatarUrl(user){
+  if(!user||!user.avatar_url)return '';
+  const base=user.avatar_url;
+  const sep=base.includes('?')?'&':'?';
+  return base+sep+'t='+(user.fetchedAt||0);
+}
+
 function updateBodyLock(){
   const locked = mOpen || ghOpen;
   document.body.classList.toggle('lock', locked);
@@ -429,11 +444,18 @@ function updateTopAvatar(){
   if(!btn)return;
   const user=GH.user();
   if(user&&user.avatar_url){
-    if(img.src!==user.avatar_url)img.src=user.avatar_url;
+    const url=avatarUrl(user);
+    /* 用 dataset 记录当前 URL，避免相同 URL 反复赋值，但 URL 变化时强制重新加载 */
+    if(img.dataset.url!==url){
+      img.dataset.url=url;
+      img.src=url;
+    }
     img.style.display='block';
     fb.style.display='none';
   }else{
     img.style.display='none';
+    img.dataset.url='';
+    img.removeAttribute('src');
     fb.style.display='';
   }
   btn.classList.toggle('on',state.tab==='me');
@@ -444,7 +466,7 @@ function renderGhCard(){
   if(!box)return;
   const user=GH.user();
   if(user){
-    const av=user.avatar_url?`<img src="${esc(user.avatar_url)}" alt="" referrerpolicy="no-referrer">`:'🐙';
+    const av=user.avatar_url?`<img src="${esc(avatarUrl(user))}" alt="" referrerpolicy="no-referrer">`:'🐙';
     const extra=[];
     if(user.public_repos!=null)extra.push(user.public_repos+' 仓库');
     if(user.followers!=null)extra.push(user.followers+' 关注者');
@@ -521,6 +543,7 @@ async function refreshGhAuth(){
   if(!token){updateTopAvatar();return}
   try{
     const user=await GH.verify(token);
+    /* 验证成功会用新的 fetchedAt 更新时间戳，从而触发头像刷新 */
     GH.set(token,user);
   }catch(e){
     GH.clear();
