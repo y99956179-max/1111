@@ -1,1 +1,1 @@
-# ygstore.pastehtml.dev
+莺光商店（ygstore）专门下载GitHub软件的安卓软件商店，提供一键下载等功能
