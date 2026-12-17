@@ -31,6 +31,11 @@ body.lock{overflow:hidden}
 .iconbtn svg{width:22px;height:22px}
 .iconbtn[disabled]{opacity:.5;pointer-events:none}
 .iconbtn.loading svg{animation:spin 1s linear infinite}
+.avatarbtn{width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;background:var(--bg2);display:grid;place-items:center;overflow:hidden;padding:0;flex-shrink:0;transition:transform .2s var(--spring),box-shadow .2s;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 0 rgba(103,80,164,.45)}
+.avatarbtn:active{transform:scale(.92)}
+.avatarbtn.on{box-shadow:0 0 0 2px var(--p)}
+.avatarbtn img{width:100%;height:100%;object-fit:cover;display:block}
+.avatarbtn .fallback{font-size:20px;color:var(--fg2)}
 .searchbar{display:none;align-items:center;gap:10px;background:var(--bg2);border-radius:var(--r2);padding:10px 14px;border:1.5px solid transparent;transition:border-color .2s,background .2s;flex:1;min-width:0}
 .searchbar:focus-within{border-color:var(--p);background:var(--bg1)}
 .searchbar svg{width:18px;height:18px;color:var(--fg2);flex-shrink:0}
@@ -180,7 +185,8 @@ body.lock{overflow:hidden}
   .grid{grid-template-columns:1fr}
   .brand h1{font-size:24px}
   .logo{width:40px;height:40px;font-size:20px}
-  .iconbtn{width:44px;height:44px;border-radius:14px}
+  .iconbtn,.avatarbtn{width:44px;height:44px}
+  .iconbtn{border-radius:14px}
   .fcard{flex:0 0 232px}
   .rcard{flex:0 0 156px}
   .modal{left:0;right:0;bottom:0;top:auto;width:100%;max-width:100%;max-height:88vh;border-radius:28px 28px 0 0;transform:translateY(100%);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -201,6 +207,10 @@ body.lock{overflow:hidden}
       </button>
       <button class="iconbtn" id="searchbtn" aria-label="搜索">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <button class="avatarbtn" id="avatarBtn" aria-label="我的">
+        <span class="fallback" id="avatarFallback">👤</span>
+        <img id="avatarImg" alt="" style="display:none" referrerpolicy="no-referrer">
       </button>
     </div>
     <div class="searchbar" id="searchbar">
@@ -390,7 +400,7 @@ function iconTag(p,cls,px){
   return `<div class="${cls}" style="${iconStyle(p.name)}"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async" data-fb="${esc(init)}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb||'?'))"></div>`;
 }
 
-/* ============ GitHub 登录（PAT 方式） ============ */
+/* ============ GitHub 登录 ============ */
 const GH={
   tk:'apk_store_gh_token',
   uk:'apk_store_gh_user',
@@ -412,6 +422,21 @@ const GH={
 function updateBodyLock(){
   const locked = mOpen || ghOpen;
   document.body.classList.toggle('lock', locked);
+}
+
+function updateTopAvatar(){
+  const img=$('avatarImg'),fb=$('avatarFallback'),btn=$('avatarBtn');
+  if(!btn)return;
+  const user=GH.user();
+  if(user&&user.avatar_url){
+    if(img.src!==user.avatar_url)img.src=user.avatar_url;
+    img.style.display='block';
+    fb.style.display='none';
+  }else{
+    img.style.display='none';
+    fb.style.display='';
+  }
+  btn.classList.toggle('on',state.tab==='me');
 }
 
 function renderGhCard(){
@@ -437,6 +462,7 @@ function renderGhCard(){
     $('ghLogout').addEventListener('click',()=>{
       GH.clear();
       renderGhCard();
+      updateTopAvatar();
     });
   }else{
     box.innerHTML=`
@@ -482,6 +508,7 @@ async function doGhLogin(){
     GH.set(token,user);
     closeGhModal();
     renderGhCard();
+    updateTopAvatar();
   }catch(e){
     err.textContent=e.message||'验证失败';
   }finally{
@@ -491,13 +518,14 @@ async function doGhLogin(){
 
 async function refreshGhAuth(){
   const token=GH.token();
-  if(!token)return;
+  if(!token){updateTopAvatar();return}
   try{
     const user=await GH.verify(token);
     GH.set(token,user);
   }catch(e){
     GH.clear();
   }
+  updateTopAvatar();
   if(state.tab==='me')renderGhCard();
 }
 
@@ -621,7 +649,6 @@ async function load(force){
   }
 }
 
-/* 午夜自动刷新（静默） */
 function scheduleMidnight(){
   const now=new Date();
   const mid=new Date(now);mid.setHours(24,0,0,0);
@@ -870,12 +897,16 @@ function render(){
 }
 
 function setTab(t){
-  if(state.tab===t)return;
+  if(state.tab===t){
+    if(t==='me')updateTopAvatar();
+    return;
+  }
   state.tab=t;
   document.querySelectorAll('.navtab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   $('viewHome').style.display=t==='home'?'':'none';
   $('viewGames').style.display=t==='games'?'':'none';
   $('viewMe').style.display=t==='me'?'':'none';
+  updateTopAvatar();
   render();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -989,6 +1020,8 @@ document.addEventListener('mouseup',e=>{
 
 document.querySelectorAll('.navtab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 
+$('avatarBtn').addEventListener('click',()=>setTab('me'));
+
 mscrim.addEventListener('click',closeModal);
 $('mx').addEventListener('click',closeModal);
 $('ghScrim').addEventListener('click',closeGhModal);
@@ -1031,6 +1064,7 @@ $('drefresh').addEventListener('click',()=>{if(busy)return;load(true)});
 /* 启动 */
 const cached=initProjs();
 count.textContent=`共 ${projs.length} 个应用`;
+updateTopAvatar();
 render();
 if(cached)status.innerHTML=`最后更新：<strong>${stTime(cached.ts)}</strong>`;
 else status.innerHTML='<span class="spin">⟳</span> 正在获取版本信息…';
