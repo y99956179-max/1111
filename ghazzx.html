@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>APK 商店</title>
+<title>莺光 Store</title>
 <link rel="preconnect" href="https://gh-proxy.cn" crossorigin>
 <style>
 :root{
@@ -108,16 +108,12 @@ body.lock{overflow:hidden}
 .pull.ready .arrow{transform:rotate(180deg)}
 .pull .ring{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite;display:none}
 .pull.busy .arrow{display:none}.pull.busy .ring{display:inline-block}
-
-/* 底部导航 */
 .navbar{position:fixed;left:0;right:0;bottom:0;z-index:78;background:var(--bg2);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.06)}
 .navinner{max-width:1040px;margin:0 auto;display:flex;gap:6px}
 .navtab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border:none;background:transparent;color:var(--fg2);font:inherit;font-size:11px;font-weight:600;cursor:pointer;border-radius:16px;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,transform .2s var(--spring)}
 .navtab:active{transform:scale(.94)}
 .navtab.on{color:var(--p);background:var(--pc)}
 .navtab svg{width:22px;height:22px}
-
-/* 我的页面 */
 .mesec{padding:0 4px;margin-bottom:22px}
 .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--fg2);text-transform:uppercase;margin-bottom:8px}
 .note{background:var(--pc);color:var(--on-pc);border-radius:20px;padding:16px;font-size:13px;line-height:1.6}
@@ -133,16 +129,12 @@ body.lock{overflow:hidden}
 .carrow{width:32px;height:32px;border-radius:50%;background:var(--bg3);color:var(--fg2);display:grid;place-items:center;font-size:15px;font-weight:700;flex-shrink:0}
 .drow{display:flex;gap:10px;padding:0 4px}
 .drow .btn{flex:1}
-
-/* GitHub 卡片 */
 .ghcard{display:flex;align-items:center;gap:12px;background:var(--bg1);border-radius:18px;padding:14px}
 .ghavatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;background:var(--bg3);display:grid;place-items:center;font-size:20px;overflow:hidden}
 .ghavatar img{width:100%;height:100%;object-fit:cover;display:block}
 .ghinfo{flex:1;min-width:0}
 .ghtitle{font-size:14px;font-weight:700;line-height:1.3;word-break:break-word}
 .ghsub{font-size:12px;color:var(--fg2);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* 弹窗 */
 .mscrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s var(--ease);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .mscrim.on{opacity:1;pointer-events:auto}
 .modal{position:fixed;z-index:210;left:50%;top:50%;width:min(560px,calc(100vw - 32px));max-height:min(80vh,720px);background:var(--bg2);border-radius:28px;padding:24px;transform:translate(-50%,-50%) scale(.92);opacity:0;pointer-events:none;transition:transform .32s var(--spring),opacity .22s var(--ease);box-shadow:0 24px 64px rgba(0,0,0,.36);display:flex;flex-direction:column;gap:16px;overflow:hidden}
@@ -166,8 +158,6 @@ body.lock{overflow:hidden}
 .mrow .btn{flex:1}
 .x{width:36px;height:36px;border-radius:50%;border:none;background:var(--bg3);color:var(--fg);font-size:18px;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:transform .2s var(--spring)}
 .x:active{transform:scale(.9)}
-
-/* GitHub 登录弹窗 */
 .ghscrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .25s var(--ease);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ghscrim.on{opacity:1;pointer-events:auto}
 .ghmodal{position:fixed;z-index:310;left:50%;top:50%;width:min(460px,calc(100vw - 32px));max-height:min(88vh,680px);background:var(--bg2);border-radius:28px;padding:24px;transform:translate(-50%,-50%) scale(.92);opacity:0;pointer-events:none;transition:transform .32s var(--spring),opacity .22s var(--ease);box-shadow:0 24px 64px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:14px;overflow-y:auto}
@@ -179,7 +169,6 @@ body.lock{overflow:hidden}
 .ghinput{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg1);font:inherit;font-size:13px;color:var(--fg);outline:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:border-color .2s}
 .ghinput:focus{border-color:var(--p)}
 .gherr{font-size:12px;color:#8C1D18;font-weight:600;min-height:16px;padding:0 4px}
-
 @media(max-width:600px){
   body{padding:16px 12px calc(88px + env(safe-area-inset-bottom))}
   .grid{grid-template-columns:1fr}
@@ -200,7 +189,7 @@ body.lock{overflow:hidden}
 <div class="pull" id="pull"><span class="arrow">↓</span><span class="ring"></span><span class="txt">下拉刷新</span></div>
 <div class="app">
   <header class="top" id="top">
-    <div class="brand"><div class="logo">🛍️</div><h1>APK <span>商店</span></h1></div>
+    <div class="brand"><div class="logo">🛍️</div><h1>莺光 <span>Store</span></h1></div>
     <div class="topactions">
       <button class="iconbtn" id="refreshBtn" aria-label="刷新">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
@@ -259,7 +248,7 @@ body.lock{overflow:hidden}
         <div class="list" id="clist"></div>
       </div>
       <div class="drow">
-        <button class="btn filled sm" id="drefresh">⟳ 立即刷新</button>
+        <button class="btn filled sm" id="drefresh">⟳ 立即刷新目录与版本</button>
       </div>
     </div>
   </main>
@@ -324,12 +313,20 @@ body.lock{overflow:hidden}
 
 const CFG={
   ck:'apk_store_v1',
+  catk:'apk_store_catalog_v1',
   rel:4000,relConc:2,relRetry:2,
   pull:70,
   probe:1800
 };
 
-const APPS=[
+const CATALOG_URLS=[
+  'https://raw.githubusercontent.com/y99956179-max/1111/main/apps.json',
+  'https://cdn.jsdelivr.net/gh/y99956179-max/1111@main/apps.json',
+  'https://gh-proxy.com/https://raw.githubusercontent.com/y99956179-max/1111/main/apps.json',
+  'https://gh-proxy.cn/github/https://raw.githubusercontent.com/y99956179-max/1111/main/apps.json',
+];
+
+const BUILTIN_APPS=[
   {repo:'2dust/v2rayNG',name:'v2rayNG',category:'网络',featured:true,desc:'基于 V2Ray 的 Android 代理客户端，支持 VMess、VLESS、Trojan 等多种协议。'},
   {repo:'MetaCubeX/ClashMetaForAndroid',name:'Clash Meta',category:'网络',featured:true,desc:'基于 Clash Meta 内核的 Android 代理客户端，支持规则分流与多种协议。'},
   {repo:'hiddify/hiddify-app',name:'Hiddify',category:'网络',desc:'多协议代理客户端，支持 Sing-box 内核与订阅导入。'},
@@ -344,13 +341,16 @@ const APPS=[
   {repo:'yairm210/Unciv',name:'Unciv',category:'游戏',desc:'开源的《文明》类回合制策略游戏，支持模组。'},
 ];
 
+let APPS=[...BUILTIN_APPS];
+
 const CAT_ORDER=['网络','影音','工具','安全','游戏','应用商店','其他'];
 
-const NOTE='欢迎使用 APK 商店！这里收录了常用的开源 Android 应用，版本与安装包信息自动从 GitHub 获取，下载自动走加速镜像。点击应用卡片查看全部发行文件，下拉可手动刷新版本信息。想反馈或交流，直接点击下方「哔哩哔哩」「AcFun」或「QQ 群」跳转即可。';
+const NOTE='欢迎使用莺光 Store！首次打开会获取全部应用的最新安装包信息并缓存，之后打开直接使用缓存，等到午夜自动刷新一次。下载自动走加速镜像，点击卡片查看全部发行文件。想反馈或交流，直接点击下方联系。';
 const CONTACTS=[
   {i:'📺',l:'哔哩哔哩',v:'点击前往作者主页',u:'https://b23.tv/ow5P0DI'},
   {i:'🎬',l:'AcFun',v:'点击前往作者主页',u:'https://m.acfun.cn/upPage/78533677?sid=c4f8fd8542160c12'},
   {i:'💬',l:'QQ 群',v:'点击加入作者群聊',u:'https://qun.qq.com/universal-share/share?ac=1&authKey=mWxOhVrKcAlyVeU5Bg4w2OIQMA4GRTDFVXdT1A9cIGilW%2FYM1gaZsr0MOfrvETl7&busi_data=eyJncm91cENvZGUiOiIxMTI5NTUxNjgyIiwidG9rZW4iOiJoYXQ4WDBab0VWSXU1ZHl0WkM0d2dPbDJSbC9TSUZ5WFI5SjV2NGpSQU9GNlp0ZUpnSmdxQWhOQjNNN0dpSGdXIiwidWluIjoiMjY2NTU0ODg4NSJ9&data=opfow54m_dSUQoQygulThvWHXRDsijEeWnhMM1lo7XkBmGR64xIoDRltWMdkWH3snEHIOExhxGgW2ZanZSlpLg&svctype=4&tempid=h5_group_info'},
+  {i:'💻',l:'开源仓库',v:'莺光 Store · GitHub',u:'https://github.com/y99956179-max/1111'},
 ];
 const REL=[
   p=>`https://gh-proxy.com/https://api.github.com${p}`,
@@ -400,6 +400,70 @@ function iconTag(p,cls,px){
   return `<div class="${cls}" style="${iconStyle(p.name)}"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async" data-fb="${esc(init)}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb||'?'))"></div>`;
 }
 
+/* ============ 远程目录 ============ */
+function normalizeApps(arr){
+  if(!Array.isArray(arr))return [];
+  const out=[],seen=new Set();
+  for(const a of arr){
+    if(!a||typeof a!=='object')continue;
+    const repo=String(a.repo||'').trim();
+    if(!/^[\w.-]+\/[\w.-]+$/.test(repo))continue;
+    if(seen.has(repo))continue;
+    seen.add(repo);
+    const [owner,repoName]=repo.split('/');
+    out.push({
+      repo,
+      name:String(a.name||repoName).trim()||repoName,
+      category:String(a.category||'其他').trim()||'其他',
+      desc:String(a.desc||'暂无描述').trim()||'暂无描述',
+      featured:!!a.featured,
+    });
+  }
+  return out;
+}
+
+function getCatalogCache(){
+  try{
+    const d=JSON.parse(localStorage.getItem(CFG.catk)||'null');
+    return d&&Array.isArray(d.apps)&&d.apps.length?d:null;
+  }catch(e){return null}
+}
+function setCatalogCache(apps){
+  try{localStorage.setItem(CFG.catk,JSON.stringify({ts:Date.now(),apps}))}catch(e){}
+}
+
+async function fetchCatalog(){
+  for(const u of CATALOG_URLS){
+    const c=new AbortController();
+    const t=setTimeout(()=>c.abort(),4000);
+    try{
+      const r=await fetch(u,{signal:c.signal,cache:'no-cache'});
+      clearTimeout(t);
+      if(!r.ok)continue;
+      const d=await r.json();
+      const apps=normalizeApps(Array.isArray(d)?d:d.apps);
+      if(apps.length)return apps;
+    }catch(e){clearTimeout(t)}
+  }
+  return null;
+}
+
+async function refreshCatalog(silent){
+  const remote=await fetchCatalog();
+  if(!remote)return false;
+  const curKey=APPS.map(a=>a.repo).join(',');
+  const newKey=remote.map(a=>a.repo).join(',');
+  const changed=curKey!==newKey;
+  APPS=remote;
+  setCatalogCache(remote);
+  if(changed){
+    rebuildProjs();
+    count.textContent=`共 ${projs.length} 个应用`;
+    render();
+  }
+  return changed;
+}
+
 /* ============ GitHub 登录 ============ */
 const GH={
   tk:'apk_store_gh_token',
@@ -407,7 +471,6 @@ const GH={
   token(){try{return localStorage.getItem(this.tk)||''}catch(e){return ''}},
   user(){try{return JSON.parse(localStorage.getItem(this.uk)||'null')}catch(e){return null}},
   set(token,user){
-    /* 每次验证成功都打上时间戳，用作头像 URL 的缓存破坏参数 */
     user.fetchedAt=Date.now();
     try{
       localStorage.setItem(this.tk,token);
@@ -426,18 +489,13 @@ const GH={
   }
 };
 
-/* 给头像 URL 拼接缓存破坏参数，避免浏览器一直用旧头像 */
 function avatarUrl(user){
   if(!user||!user.avatar_url)return '';
   const base=user.avatar_url;
   const sep=base.includes('?')?'&':'?';
   return base+sep+'t='+(user.fetchedAt||0);
 }
-
-function updateBodyLock(){
-  const locked = mOpen || ghOpen;
-  document.body.classList.toggle('lock', locked);
-}
+function updateBodyLock(){document.body.classList.toggle('lock',mOpen||ghOpen)}
 
 function updateTopAvatar(){
   const img=$('avatarImg'),fb=$('avatarFallback'),btn=$('avatarBtn');
@@ -445,25 +503,16 @@ function updateTopAvatar(){
   const user=GH.user();
   if(user&&user.avatar_url){
     const url=avatarUrl(user);
-    /* 用 dataset 记录当前 URL，避免相同 URL 反复赋值，但 URL 变化时强制重新加载 */
-    if(img.dataset.url!==url){
-      img.dataset.url=url;
-      img.src=url;
-    }
-    img.style.display='block';
-    fb.style.display='none';
+    if(img.dataset.url!==url){img.dataset.url=url;img.src=url}
+    img.style.display='block';fb.style.display='none';
   }else{
-    img.style.display='none';
-    img.dataset.url='';
-    img.removeAttribute('src');
-    fb.style.display='';
+    img.style.display='none';img.dataset.url='';img.removeAttribute('src');fb.style.display='';
   }
   btn.classList.toggle('on',state.tab==='me');
 }
 
 function renderGhCard(){
-  const box=$('ghBox');
-  if(!box)return;
+  const box=$('ghBox');if(!box)return;
   const user=GH.user();
   if(user){
     const av=user.avatar_url?`<img src="${esc(avatarUrl(user))}" alt="" referrerpolicy="no-referrer">`:'🐙';
@@ -479,13 +528,8 @@ function renderGhCard(){
           <div class="ghsub">${esc(sub)}</div>
         </div>
         <button class="btn tonal sm" id="ghLogout">退出</button>
-      </div>
-    `;
-    $('ghLogout').addEventListener('click',()=>{
-      GH.clear();
-      renderGhCard();
-      updateTopAvatar();
-    });
+      </div>`;
+    $('ghLogout').addEventListener('click',()=>{GH.clear();renderGhCard();updateTopAvatar()});
   }else{
     box.innerHTML=`
       <div class="ghcard">
@@ -495,32 +539,25 @@ function renderGhCard(){
           <div class="ghsub">登录后可同步收藏等偏好</div>
         </div>
         <button class="btn filled sm" id="ghLogin">登录</button>
-      </div>
-    `;
+      </div>`;
     $('ghLogin').addEventListener('click',openGhModal);
   }
 }
 
 function openGhModal(){
-  $('ghTokenInput').value='';
-  $('ghErr').textContent='';
+  $('ghTokenInput').value='';$('ghErr').textContent='';
   ghOpen=true;
-  $('ghModal').classList.add('on');
-  $('ghScrim').classList.add('on');
+  $('ghModal').classList.add('on');$('ghScrim').classList.add('on');
   updateBodyLock();
   setTimeout(()=>$('ghTokenInput').focus(),80);
 }
 function closeGhModal(){
   ghOpen=false;
-  $('ghModal').classList.remove('on');
-  $('ghScrim').classList.remove('on');
+  $('ghModal').classList.remove('on');$('ghScrim').classList.remove('on');
   updateBodyLock();
 }
-
 async function doGhLogin(){
-  const input=$('ghTokenInput');
-  const btn=$('ghConfirm');
-  const err=$('ghErr');
+  const input=$('ghTokenInput'),btn=$('ghConfirm'),err=$('ghErr');
   const token=input.value.trim();
   err.textContent='';
   if(!token){err.textContent='请输入 Token';return}
@@ -528,30 +565,20 @@ async function doGhLogin(){
   try{
     const user=await GH.verify(token);
     GH.set(token,user);
-    closeGhModal();
-    renderGhCard();
-    updateTopAvatar();
-  }catch(e){
-    err.textContent=e.message||'验证失败';
-  }finally{
-    btn.disabled=false;btn.textContent=oldTxt||'验证并登录';
-  }
+    closeGhModal();renderGhCard();updateTopAvatar();
+  }catch(e){err.textContent=e.message||'验证失败'}
+  finally{btn.disabled=false;btn.textContent=oldTxt||'验证并登录'}
 }
-
 async function refreshGhAuth(){
   const token=GH.token();
   if(!token){updateTopAvatar();return}
-  try{
-    const user=await GH.verify(token);
-    /* 验证成功会用新的 fetchedAt 更新时间戳，从而触发头像刷新 */
-    GH.set(token,user);
-  }catch(e){
-    GH.clear();
-  }
+  try{const user=await GH.verify(token);GH.set(token,user)}
+  catch(e){GH.clear()}
   updateTopAvatar();
   if(state.tab==='me')renderGhCard();
 }
 
+/* ============ 缓存与项目构建 ============ */
 const getCache=()=>{try{const d=JSON.parse(localStorage.getItem(CFG.ck));return d&&Array.isArray(d.projects)&&d.ts?d:null}catch(e){return null}};
 let saveTimer=null;
 function setCache(){
@@ -563,15 +590,15 @@ function setCache(){
   }catch(e){}
 }
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(setCache,500)}
-
 function sortProjs(){projs.sort((a,b)=>catIndex(a.category)-catIndex(b.category))}
 
-function initProjs(){
+function buildProjs(apps,oldList){
   const cached=getCache();
-  const map=new Map((cached?.projects||[]).map(x=>[x.repo,x]));
-  projs=APPS.map(a=>{
+  const cmap=new Map((cached?.projects||[]).map(x=>[x.repo,x]));
+  const omap=new Map((oldList||[]).map(x=>[x.repo,x]));
+  return apps.map(a=>{
     const [owner,repoName]=a.repo.split('/');
-    const c=map.get(a.repo);
+    const c=cmap.get(a.repo),o=omap.get(a.repo);
     return {
       repo:a.repo,fullName:a.repo,owner,
       name:a.name||repoName,
@@ -579,15 +606,23 @@ function initProjs(){
       desc:a.desc||'暂无描述',
       url:`https://github.com/${a.repo}`,
       featured:!!a.featured,
-      release:c?.release||null,
-      empty:!!c?.empty,
-      fail:!!c?.fail,
+      release:(o&&o.release)||c?.release||null,
+      empty:o?!!o.empty:!!c?.empty,
+      fail:o?!!o.fail:!!c?.fail,
     };
   });
+}
+function rebuildProjs(){projs=buildProjs(APPS,projs);sortProjs()}
+function initProjs(){
+  const cat=getCatalogCache();
+  if(cat){APPS=normalizeApps(cat.apps);}
+  const cached=getCache();
+  projs=buildProjs(APPS,[]);
   sortProjs();
   return cached;
 }
 
+/* ============ Release 加载 ============ */
 async function fetchSerial(list,path,timeout){
   const errs=[];
   for(const fn of list){
@@ -629,10 +664,7 @@ async function loadRelease(p,force){
       }catch(e){
         console.warn(`Release ${p.fullName} (${i+1}/${CFG.relRetry+1}):`,e.message);
         if(i<CFG.relRetry)await new Promise(r=>setTimeout(r,600*(i+1)));
-        else{
-          if(!p.release)p.fail=true;
-          updateCard(p);scheduleSave();scheduleSections();
-        }
+        else{if(!p.release)p.fail=true;updateCard(p);scheduleSave();scheduleSections()}
       }
     }
   })();
@@ -672,19 +704,25 @@ async function load(force){
   }
 }
 
+/* 午夜自动刷新：到点后刷新目录 + 全部 release，再排下一次 */
 function scheduleMidnight(){
   const now=new Date();
   const mid=new Date(now);mid.setHours(24,0,0,0);
   const ms=mid-now;
   setTimeout(()=>{
-    if(busy)setTimeout(()=>{load(true);scheduleMidnight()},60000);
-    else{load(true);scheduleMidnight()}
+    const run=async()=>{
+      if(busy){setTimeout(run,60000);return}
+      try{await refreshCatalog(true)}catch(e){console.warn('midnight catalog',e)}
+      await load(true);
+      scheduleMidnight();
+    };
+    run();
   },ms);
 }
 
+/* ============ 镜像加速 ============ */
 const accelCache=new Map();
 const accelResolved=new Map();
-
 function accelURL(raw){
   if(accelCache.has(raw))return accelCache.get(raw);
   const p=(async()=>{
@@ -704,15 +742,14 @@ function accelURL(raw){
   accelCache.set(raw,p);
   return p;
 }
-
 function setupAccel(a){
-  const raw=a.dataset.rawurl;
-  if(!raw)return;
+  const raw=a.dataset.rawurl;if(!raw)return;
   if(accelResolved.has(raw)){a.href=accelResolved.get(raw);return}
   a.href=DL_MIRRORS[0](raw);
   accelURL(raw).then(best=>{accelResolved.set(raw,best);a.href=best});
 }
 
+/* ============ 渲染 ============ */
 function meta(p){
   let h='';
   if(p.release){
@@ -728,7 +765,6 @@ function meta(p){
   else h+='<span class="tag load">版本信息加载中…</span>';
   return h;
 }
-
 function actions(p){
   let h='';
   const apk=p.release?p.release.assets.filter(a=>a.apk&&a.url):[];
@@ -741,7 +777,6 @@ function actions(p){
   }
   return h;
 }
-
 function bind(card,p){
   card.querySelectorAll('.btn,a').forEach(b=>b.addEventListener('click',e=>e.stopPropagation()));
   card.querySelectorAll('.dl-link').forEach(setupAccel);
@@ -754,40 +789,30 @@ function bind(card,p){
     updateCard(p);loadRelease(p,true);
   });
 }
-
 function updateCard(p){
   const cards=document.querySelectorAll(`[data-fn="${escSel(p.fullName)}"]`);
   cards.forEach(c=>{
-    const m=c.querySelector('.meta');
-    if(m)m.innerHTML=meta(p);
-    const a=c.querySelector('.actions');
-    if(a){a.innerHTML=actions(p);bind(c,p)}
+    const m=c.querySelector('.meta');if(m)m.innerHTML=meta(p);
+    const a=c.querySelector('.actions');if(a){a.innerHTML=actions(p);bind(c,p)}
   });
   if(mOpen&&mCur&&mCur.fullName===p.fullName)modalRelease(p);
 }
-
 function matches(p,q){
   if(!q)return true;
   const hay=(p.name+' '+p.category+' '+p.owner+' '+p.desc).toLowerCase();
   return hay.includes(q);
 }
-
 function makeCard(p,cls,inner){
   const c=document.createElement('article');
-  c.className=cls;
-  c.dataset.fn=p.fullName;
+  c.className=cls;c.dataset.fn=p.fullName;
   c.setAttribute('role','button');c.setAttribute('tabindex','0');
   c.addEventListener('click',()=>openModal(p));
   c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(p)}});
-  c.innerHTML=inner;
-  bind(c,p);
-  return c;
+  c.innerHTML=inner;bind(c,p);return c;
 }
-
 function renderFeatured(){
   const list=projs.filter(p=>p.featured);
-  const el=$('featured');
-  el.innerHTML='';
+  const el=$('featured');el.innerHTML='';
   if(!list.length){$('secFeatured').style.display='none';return}
   $('secFeatured').style.display='';
   list.forEach(p=>{
@@ -800,31 +825,24 @@ function renderFeatured(){
         </div>
       </div>
       <div class="fdesc">${esc(p.desc)}</div>
-      <div class="meta">${meta(p)}</div>
-    `);
+      <div class="meta">${meta(p)}</div>`);
     el.appendChild(c);
   });
 }
-
 function renderRecent(){
-  const list=[...projs]
-    .filter(p=>p.release&&p.release.at)
-    .sort((a,b)=>new Date(b.release.at)-new Date(a.release.at))
-    .slice(0,10);
-  const el=$('recent');
-  el.innerHTML='';
+  const list=[...projs].filter(p=>p.release&&p.release.at)
+    .sort((a,b)=>new Date(b.release.at)-new Date(a.release.at)).slice(0,10);
+  const el=$('recent');el.innerHTML='';
   if(!list.length){$('secRecent').style.display='none';return}
   $('secRecent').style.display='';
   list.forEach(p=>{
     const c=makeCard(p,'rcard',`
       ${iconTag(p,'ricon',96)}
       <div class="rname">${esc(p.name)}</div>
-      <div class="meta">${meta(p)}</div>
-    `);
+      <div class="meta">${meta(p)}</div>`);
     el.appendChild(c);
   });
 }
-
 let sectionTimer=null;
 function scheduleSections(){
   clearTimeout(sectionTimer);
@@ -836,21 +854,16 @@ function scheduleSections(){
     f.scrollLeft=fl;r.scrollLeft=rl;
   },250);
 }
-
 function emptyInto(container,t,s){
   container.innerHTML=`<div class="state"><div class="ico">🔍</div><div class="txt">${esc(t)}</div><div class="sub">${esc(s)}</div></div>`;
 }
-
 function renderHome(){
   const q=state.q;
   if(q){
-    $('secFeatured').style.display='none';
-    $('secRecent').style.display='none';
+    $('secFeatured').style.display='none';$('secRecent').style.display='none';
     $('gridTitle').textContent='搜索结果';
   }else{
-    renderFeatured();
-    renderRecent();
-    $('gridTitle').textContent='全部应用';
+    renderFeatured();renderRecent();$('gridTitle').textContent='全部应用';
   }
   const list=q?projs.filter(p=>matches(p,q)):projs;
   $('gridCount').textContent=`${list.length} 个`;
@@ -867,19 +880,16 @@ function renderHome(){
       </div>
       <p class="desc">${esc(p.desc)}</p>
       <div class="meta">${meta(p)}</div>
-      <div class="actions">${actions(p)}</div>
-    `);
+      <div class="actions">${actions(p)}</div>`);
     grid.appendChild(c);
   });
 }
-
 function renderGames(){
   const q=state.q;
   const list=projs.filter(p=>p.category==='游戏'&&matches(p,q));
   $('gamesTitle').textContent=q?'游戏 · 搜索结果':'游戏';
   $('gamesCount').textContent=`${list.length} 个`;
-  const g=$('gameGrid');
-  g.innerHTML='';
+  const g=$('gameGrid');g.innerHTML='';
   if(!list.length){emptyInto(g,q?'没有找到游戏':'暂时没有收录游戏','换个关键词试试。');return}
   list.forEach(p=>{
     const c=makeCard(p,'card',`
@@ -892,45 +902,36 @@ function renderGames(){
       </div>
       <p class="desc">${esc(p.desc)}</p>
       <div class="meta">${meta(p)}</div>
-      <div class="actions">${actions(p)}</div>
-    `);
+      <div class="actions">${actions(p)}</div>`);
     g.appendChild(c);
   });
 }
-
 function renderMe(){
   $('note').textContent=NOTE;
   const cl=$('clist');
   if(cl.children.length===0){
     CONTACTS.forEach(c=>{
       const a=document.createElement('a');
-      a.className='ci jump';
-      a.href=c.u;a.target='_blank';a.rel='noopener';
+      a.className='ci jump';a.href=c.u;a.target='_blank';a.rel='noopener';
       a.innerHTML=`<div class="cicon">${c.i}</div><div class="cinfo"><div class="clbl">${esc(c.l)}</div><div class="cval">${esc(c.v)}</div></div><div class="carrow">→</div>`;
       cl.appendChild(a);
     });
   }
   renderGhCard();
 }
-
 function render(){
   if(state.tab==='home')renderHome();
   else if(state.tab==='games')renderGames();
   else renderMe();
 }
-
 function setTab(t){
-  if(state.tab===t){
-    if(t==='me')updateTopAvatar();
-    return;
-  }
+  if(state.tab===t){if(t==='me')updateTopAvatar();return}
   state.tab=t;
   document.querySelectorAll('.navtab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   $('viewHome').style.display=t==='home'?'':'none';
   $('viewGames').style.display=t==='games'?'':'none';
   $('viewMe').style.display=t==='me'?'':'none';
-  updateTopAvatar();
-  render();
+  updateTopAvatar();render();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -941,8 +942,7 @@ function openModal(p){
   $('mdesc').textContent=p.desc;
   $('mgithub').href=p.url;
   modalRelease(p);
-  mOpen=true;
-  modal.classList.add('on');mscrim.classList.add('on');
+  mOpen=true;modal.classList.add('on');mscrim.classList.add('on');
   updateBodyLock();
 }
 function closeModal(){
@@ -980,12 +980,9 @@ function modalRelease(p){
   }
 }
 
+/* ============ 下拉刷新 ============ */
 let sy=0,pulling=false,pd=0,pr=false;
-function pullShow(){
-  pull.classList.add('on');
-  pull.classList.toggle('ready',pr);
-  pull.querySelector('.txt').textContent=pr?'松开刷新':'下拉刷新';
-}
+function pullShow(){pull.classList.add('on');pull.classList.toggle('ready',pr);pull.querySelector('.txt').textContent=pr?'松开刷新':'下拉刷新'}
 function pullHide(){pull.classList.remove('on','ready','busy');pull.querySelector('.txt').textContent='下拉刷新'}
 function pullBusy(){pull.classList.add('on','busy');pull.querySelector('.txt').textContent='刷新中…'}
 
@@ -994,7 +991,6 @@ document.addEventListener('touchstart',e=>{
   if(e.target.closest('.searchbar,.hscroll,.navbar,.top'))return;
   sy=e.touches[0].clientY;pulling=true;pd=0;pr=false;
 },{passive:true});
-
 document.addEventListener('touchmove',e=>{
   if(!pulling)return;
   const dy=e.touches[0].clientY-sy;
@@ -1006,13 +1002,12 @@ document.addEventListener('touchmove',e=>{
     if(pr!==was||!pull.classList.contains('on'))pullShow();
   }
 },{passive:false});
-
 document.addEventListener('touchend',()=>{
   if(!pulling)return;
   pulling=false;
   if(pr&&!busy){
     pullBusy();
-    setTimeout(()=>load(true).finally(()=>setTimeout(pullHide,300)),120);
+    setTimeout(()=>refreshCatalog(true).then(()=>load(true)).finally(()=>setTimeout(pullHide,300)),120);
   }else pullHide();
   pd=0;pr=false;
 });
@@ -1037,12 +1032,11 @@ document.addEventListener('mouseup',e=>{
   const dy=e.clientY-my;my=null;
   if(dy>=CFG.pull&&!busy){
     pullBusy();
-    setTimeout(()=>load(true).finally(()=>setTimeout(pullHide,300)),120);
+    setTimeout(()=>refreshCatalog(true).then(()=>load(true)).finally(()=>setTimeout(pullHide,300)),120);
   }else if(pull.classList.contains('on'))pullHide();
 });
 
 document.querySelectorAll('.navtab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
-
 $('avatarBtn').addEventListener('click',()=>setTab('me'));
 
 mscrim.addEventListener('click',closeModal);
@@ -1051,10 +1045,7 @@ $('ghScrim').addEventListener('click',closeGhModal);
 $('ghClose').addEventListener('click',closeGhModal);
 $('ghCancel').addEventListener('click',closeGhModal);
 $('ghConfirm').addEventListener('click',doGhLogin);
-$('ghTokenInput').addEventListener('keydown',e=>{
-  if(e.key==='Enter'){e.preventDefault();doGhLogin()}
-});
-
+$('ghTokenInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doGhLogin()}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     if(ghOpen)closeGhModal();
@@ -1063,15 +1054,8 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-function openSearch(){
-  $('top').classList.add('searching');
-  setTimeout(()=>$('search').focus(),60);
-}
-function closeSearch(){
-  $('top').classList.remove('searching');
-  $('search').value='';
-  if(state.q){state.q='';render()}
-}
+function openSearch(){$('top').classList.add('searching');setTimeout(()=>$('search').focus(),60)}
+function closeSearch(){$('top').classList.remove('searching');$('search').value='';if(state.q){state.q='';render()}}
 $('searchbtn').addEventListener('click',openSearch);
 $('searchclose').addEventListener('click',closeSearch);
 
@@ -1081,17 +1065,32 @@ $('search').addEventListener('input',e=>{
   searchTimer=setTimeout(()=>{state.q=e.target.value.trim().toLowerCase();render()},160);
 });
 
-$('refreshBtn').addEventListener('click',()=>{if(busy)return;load(true)});
-$('drefresh').addEventListener('click',()=>{if(busy)return;load(true)});
+async function manualRefresh(){
+  if(busy)return;
+  await refreshCatalog(true);
+  load(true);
+}
+$('refreshBtn').addEventListener('click',manualRefresh);
+$('drefresh').addEventListener('click',manualRefresh);
 
-/* 启动 */
+/* ============ 启动 ============ */
 const cached=initProjs();
 count.textContent=`共 ${projs.length} 个应用`;
 updateTopAvatar();
 render();
-if(cached)status.innerHTML=`最后更新：<strong>${stTime(cached.ts)}</strong>`;
-else status.innerHTML='<span class="spin">⟳</span> 正在获取版本信息…';
-if(!cached||projs.some(p=>!p.release&&!p.empty&&!p.fail))load(false);
+
+if(cached){
+  /* 已有缓存：直接用，不自动请求任何接口，等午夜定时刷新 */
+  status.innerHTML=`最后更新：<strong>${stTime(cached.ts)}</strong> · 午夜自动刷新`;
+}else{
+  /* 首次打开（本地无缓存）：拉取应用目录 + 全部应用的最新 release */
+  status.innerHTML='<span class="spin">⟳</span> 首次加载中，正在获取全部应用信息…';
+  (async()=>{
+    try{await refreshCatalog(true)}catch(e){console.warn('catalog refresh',e)}
+    await load(true);
+  })();
+}
+
 scheduleMidnight();
 refreshGhAuth();
 })();
